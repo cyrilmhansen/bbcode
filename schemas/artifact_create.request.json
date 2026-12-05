@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/artifact_create.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "idempotency_key": {
+      "$ref": "common.json#/$defs/idempotency_key"
+    },
+    "kind": {
+      "$ref": "common.json#/$defs/kind"
+    },
+    "title": {
+      "$ref": "common.json#/$defs/title"
+    },
+    "body": {
+      "$ref": "common.json#/$defs/body"
+    },
+    "edges": {
+      "$ref": "common.json#/$defs/edges",
+      "default": []
+    },
+    "task_id": {
+      "$ref": "common.json#/$defs/task_id"
+    }
+  },
+  "required": [
+    "project_id",
+    "idempotency_key",
+    "kind",
+    "title",
+    "body"
+  ]
+}

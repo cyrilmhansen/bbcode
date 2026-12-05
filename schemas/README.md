@@ -1,0 +1,7 @@
+# Contrats de revue v1
+
+Les fichiers `*.request.json` et `*.response.json` décrivent les opérations métier de 07. `events.stream.request.json` décrit les données d'entrée SSE après assemblage des paramètres du chemin, de la requête et de l'en-tête `Last-Event-ID` (`last_event_id`). `event.json` décrit les données de chaque trame SSE et `error.json` les échecs hors opération. `common.json` est le registre des types partagés. Les `$id` sous `blackboard-lab.invalid` servent uniquement à la résolution locale. Le transport JSON-RPC, la négociation et les enveloppes MCP sont définis par la spécification MCP et ne sont pas redéfinis ici.
+
+`tools.json` est l'inventaire des opérations et l'index des contrats, pas une réponse `tools/list` brute. Le serveur publie les schémas correspondants incorporés, et le dispatch reste soumis à l'autorisation, même si un harnais masque certains outils. Aucun outil ne permet de lire la base brute ou de s'attribuer une identité.
+
+`sqlite-review.sql` rend inspectables l'état matérialisé, l'historique, les portées et la livraison durable. C'est du DDL pour une base de revue vide, pas une migration ni une application. Il requiert SQLite avec tables `STRICT`, fonctions JSON et support WAL sur un fichier local. Appliquer et vérifier `foreign_keys=ON` et `synchronous=FULL` sur chaque connexion. Les fragments SQL commentés illustrent les conditions transactionnelles, sans se substituer à la validation du cœur Go.

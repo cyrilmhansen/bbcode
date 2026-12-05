@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/proposal_resolve.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "idempotency_key": {
+      "$ref": "common.json#/$defs/idempotency_key"
+    },
+    "proposal_id": {
+      "$ref": "common.json#/$defs/proposal_id"
+    },
+    "expected_version": {
+      "$ref": "common.json#/$defs/positive"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "rejected"
+      ]
+    },
+    "reason": {
+      "$ref": "common.json#/$defs/body"
+    }
+  },
+  "required": [
+    "project_id",
+    "idempotency_key",
+    "proposal_id",
+    "expected_version",
+    "decision",
+    "reason"
+  ]
+}

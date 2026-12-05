@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/task_update.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "idempotency_key": {
+      "$ref": "common.json#/$defs/idempotency_key"
+    },
+    "task_id": {
+      "$ref": "common.json#/$defs/task_id"
+    },
+    "expected_version": {
+      "$ref": "common.json#/$defs/positive"
+    },
+    "patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        },
+        "description": {
+          "$ref": "common.json#/$defs/description"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "done",
+            "cancelled"
+          ]
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "lease_epoch": {
+      "$ref": "common.json#/$defs/positive"
+    }
+  },
+  "required": [
+    "project_id",
+    "idempotency_key",
+    "task_id",
+    "expected_version",
+    "patch"
+  ]
+}

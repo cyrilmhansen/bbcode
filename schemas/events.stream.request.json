@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/events.stream.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "after": {
+      "$ref": "common.json#/$defs/cursor"
+    },
+    "last_event_id": {
+      "oneOf": [
+        {
+          "$ref": "common.json#/$defs/cursor"
+        },
+        {
+          "const": ""
+        }
+      ]
+    }
+  },
+  "required": [
+    "project_id"
+  ]
+}

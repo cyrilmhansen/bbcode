@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/artifact_create.response.json",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "artifact": {
+              "$ref": "common.json#/$defs/artifact"
+            },
+            "seq": {
+              "$ref": "common.json#/$defs/positive"
+            }
+          },
+          "required": [
+            "artifact",
+            "seq"
+          ]
+        }
+      },
+      "required": [
+        "ok",
+        "data"
+      ]
+    },
+    {
+      "$ref": "common.json#/$defs/failure"
+    }
+  ]
+}

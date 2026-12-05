@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/event_list.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "after": {
+      "$ref": "common.json#/$defs/cursor"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 50
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/event_kind"
+      },
+      "maxItems": 11,
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "actor_id": {
+      "$ref": "common.json#/$defs/principal_id"
+    }
+  },
+  "required": [
+    "project_id",
+    "after"
+  ]
+}

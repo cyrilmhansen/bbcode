@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/delivery_list.response.json",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "$ref": "common.json#/$defs/event"
+              },
+              "maxItems": 100
+            },
+            "has_more": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "events",
+            "has_more"
+          ]
+        }
+      },
+      "required": [
+        "ok",
+        "data"
+      ]
+    },
+    {
+      "$ref": "common.json#/$defs/failure"
+    }
+  ]
+}

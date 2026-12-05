@@ -1,0 +1,149 @@
+[
+  {
+    "name": "project_list",
+    "description": "List accessible projects.",
+    "inputSchema": "project_list.request.json",
+    "outputSchema": "project_list.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "project_snapshot",
+    "description": "Read materialized state and its journal cursor.",
+    "inputSchema": "project_snapshot.request.json",
+    "outputSchema": "project_snapshot.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "event_list",
+    "description": "Read visible project events after an exclusive cursor.",
+    "inputSchema": "event_list.request.json",
+    "outputSchema": "event_list.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "task_create",
+    "description": "Create an open task.",
+    "inputSchema": "task_create.request.json",
+    "outputSchema": "task_create.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "task_update",
+    "description": "Update a task using compare-and-set and the applicable fence.",
+    "inputSchema": "task_update.request.json",
+    "outputSchema": "task_update.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "lease_acquire",
+    "description": "Acquire an exclusive task lease and a new fencing epoch.",
+    "inputSchema": "lease_acquire.request.json",
+    "outputSchema": "lease_acquire.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "lease_renew",
+    "description": "Extend the caller task lease with the current fencing epoch.",
+    "inputSchema": "lease_renew.request.json",
+    "outputSchema": "lease_renew.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "lease_release",
+    "description": "Release the caller task lease with the current fencing epoch.",
+    "inputSchema": "lease_release.request.json",
+    "outputSchema": "lease_release.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "artifact_create",
+    "description": "Publish an immutable attributed artifact.",
+    "inputSchema": "artifact_create.request.json",
+    "outputSchema": "artifact_create.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "delivery_list",
+    "description": "Read pending deliveries for the caller consumer.",
+    "inputSchema": "delivery_list.request.json",
+    "outputSchema": "delivery_list.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "delivery_ack",
+    "description": "Acknowledge one delivery for the caller consumer.",
+    "inputSchema": "delivery_ack.request.json",
+    "outputSchema": "delivery_ack.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "project_discover",
+    "description": "Discover routable identities and topics in the project.",
+    "inputSchema": "project_discover.request.json",
+    "outputSchema": "project_discover.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "document_create",
+    "description": "Create a document or convention and its first revision.",
+    "inputSchema": "document_create.request.json",
+    "outputSchema": "document_create.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "document_revise",
+    "description": "Replace document content with compare-and-set.",
+    "inputSchema": "document_revise.request.json",
+    "outputSchema": "document_revise.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "document_list",
+    "description": "List current documents, optionally selecting conventions.",
+    "inputSchema": "document_list.request.json",
+    "outputSchema": "document_list.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "document_history",
+    "description": "Read immutable document revisions after an exclusive revision version.",
+    "inputSchema": "document_history.request.json",
+    "outputSchema": "document_history.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "proposal_create",
+    "description": "Propose a replacement for a document revision.",
+    "inputSchema": "proposal_create.request.json",
+    "outputSchema": "proposal_create.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "proposal_list",
+    "description": "List project proposals using optional filters.",
+    "inputSchema": "proposal_list.request.json",
+    "outputSchema": "proposal_list.response.json",
+    "readOnly": true
+  },
+  {
+    "name": "proposal_resolve",
+    "description": "Accept or reject a proposal using compare-and-set.",
+    "inputSchema": "proposal_resolve.request.json",
+    "outputSchema": "proposal_resolve.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "message_send",
+    "description": "Send a message to a project principal or topic.",
+    "inputSchema": "message_send.request.json",
+    "outputSchema": "message_send.response.json",
+    "readOnly": false
+  },
+  {
+    "name": "document_get",
+    "description": "Read a specific document revision, or the current revision when omitted.",
+    "inputSchema": "document_get.request.json",
+    "outputSchema": "document_get.response.json",
+    "readOnly": true
+  }
+]

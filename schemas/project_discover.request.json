@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/project_discover.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "principal_kind": {
+      "$ref": "common.json#/$defs/actor_kind"
+    }
+  },
+  "required": [
+    "project_id"
+  ]
+}

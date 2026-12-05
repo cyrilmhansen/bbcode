@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/task_update.response.json",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "task": {
+              "$ref": "common.json#/$defs/task"
+            },
+            "seq": {
+              "$ref": "common.json#/$defs/positive"
+            }
+          },
+          "required": [
+            "task",
+            "seq"
+          ]
+        }
+      },
+      "required": [
+        "ok",
+        "data"
+      ]
+    },
+    {
+      "$ref": "common.json#/$defs/failure"
+    }
+  ]
+}

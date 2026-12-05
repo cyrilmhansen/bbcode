@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/task_create.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "idempotency_key": {
+      "$ref": "common.json#/$defs/idempotency_key"
+    },
+    "title": {
+      "$ref": "common.json#/$defs/title"
+    },
+    "description": {
+      "$ref": "common.json#/$defs/description",
+      "default": ""
+    }
+  },
+  "required": [
+    "project_id",
+    "idempotency_key",
+    "title"
+  ]
+}

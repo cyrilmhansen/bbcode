@@ -1,0 +1,1117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/common.json",
+  "$defs": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^prj_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "principal_id": {
+      "type": "string",
+      "pattern": "^prn_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^tsk_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^art_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "consumer_id": {
+      "type": "string",
+      "pattern": "^con_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "cursor": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "minLength": 1,
+      "maxLength": 19
+    },
+    "positive": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,18}$",
+      "minLength": 1,
+      "maxLength": 19
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+      "minLength": 24,
+      "maxLength": 24
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,128}$",
+      "minLength": 16,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 16000
+    },
+    "body": {
+      "type": "string",
+      "maxLength": 16000,
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "reader",
+        "writer",
+        "admin"
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "$ref": "common.json#/$defs/project_id"
+        },
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        },
+        "role": {
+          "$ref": "common.json#/$defs/role"
+        }
+      },
+      "required": [
+        "project_id",
+        "title",
+        "role"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "done",
+        "cancelled"
+      ]
+    },
+    "actor_kind": {
+      "type": "string",
+      "enum": [
+        "human",
+        "agent",
+        "service"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "note",
+        "observation",
+        "claim",
+        "evidence",
+        "proposal",
+        "decision",
+        "conflict",
+        "summary",
+        "result"
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_id": {
+          "$ref": "common.json#/$defs/artifact_id"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "references",
+            "supports",
+            "contradicts",
+            "supersedes"
+          ]
+        }
+      },
+      "required": [
+        "target_id",
+        "relation"
+      ]
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/edge"
+      },
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "holder_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "epoch": {
+          "$ref": "common.json#/$defs/positive"
+        },
+        "expires_at": {
+          "$ref": "common.json#/$defs/time"
+        }
+      },
+      "required": [
+        "holder_id",
+        "epoch",
+        "expires_at"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "$ref": "common.json#/$defs/task_id"
+        },
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        },
+        "description": {
+          "$ref": "common.json#/$defs/description"
+        },
+        "status": {
+          "$ref": "common.json#/$defs/status"
+        },
+        "version": {
+          "$ref": "common.json#/$defs/positive"
+        },
+        "lease_epoch": {
+          "$ref": "common.json#/$defs/cursor"
+        },
+        "lease": {
+          "oneOf": [
+            {
+              "$ref": "common.json#/$defs/lease"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "task_id",
+        "title",
+        "description",
+        "status",
+        "version",
+        "lease_epoch",
+        "lease"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "$ref": "common.json#/$defs/artifact_id"
+        },
+        "author_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "kind": {
+          "$ref": "common.json#/$defs/kind"
+        },
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        },
+        "body": {
+          "$ref": "common.json#/$defs/body"
+        },
+        "task_id": {
+          "oneOf": [
+            {
+              "$ref": "common.json#/$defs/task_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "edges": {
+          "$ref": "common.json#/$defs/edges"
+        },
+        "created_at": {
+          "$ref": "common.json#/$defs/time"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "author_id",
+        "kind",
+        "title",
+        "body",
+        "task_id",
+        "edges",
+        "created_at"
+      ]
+    },
+    "error_code": {
+      "type": "string",
+      "enum": [
+        "INVALID_ARGUMENT",
+        "UNAUTHENTICATED",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "VERSION_CONFLICT",
+        "LEASE_BUSY",
+        "LEASE_LOST",
+        "TASK_CLOSED",
+        "IDEMPOTENCY_CONFLICT",
+        "CURSOR_AHEAD",
+        "NO_CHANGE",
+        "CAPACITY_EXCEEDED",
+        "BODY_TOO_LARGE",
+        "UNSUPPORTED_MEDIA_TYPE",
+        "BUSY",
+        "INTERNAL",
+        "PROPOSAL_CLOSED",
+        "RECIPIENT_UNAVAILABLE"
+      ]
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "$ref": "common.json#/$defs/error_code"
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "details": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "minLength": 1
+                },
+                "current_version": {
+                  "$ref": "common.json#/$defs/positive"
+                },
+                "head": {
+                  "$ref": "common.json#/$defs/cursor"
+                }
+              },
+              "required": []
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ]
+        }
+      },
+      "required": [
+        "ok",
+        "error"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "$ref": "common.json#/$defs/project_id"
+        },
+        "seq": {
+          "$ref": "common.json#/$defs/positive"
+        },
+        "actor_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "actor_kind": {
+          "$ref": "common.json#/$defs/actor_kind"
+        },
+        "occurred_at": {
+          "$ref": "common.json#/$defs/time"
+        },
+        "kind": {
+          "$ref": "common.json#/$defs/event_kind"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "project_id",
+        "seq",
+        "actor_id",
+        "actor_kind",
+        "occurred_at",
+        "kind",
+        "data"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "task.created"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "task": {
+                    "$ref": "common.json#/$defs/task"
+                  }
+                },
+                "required": [
+                  "task"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "task.updated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "task": {
+                    "$ref": "common.json#/$defs/task"
+                  }
+                },
+                "required": [
+                  "task"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "lease.acquired"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "task": {
+                    "$ref": "common.json#/$defs/task"
+                  }
+                },
+                "required": [
+                  "task"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "lease.renewed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "task": {
+                    "$ref": "common.json#/$defs/task"
+                  }
+                },
+                "required": [
+                  "task"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "lease.released"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "task": {
+                    "$ref": "common.json#/$defs/task"
+                  }
+                },
+                "required": [
+                  "task"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "artifact.created"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "artifact": {
+                    "$ref": "common.json#/$defs/artifact"
+                  }
+                },
+                "required": [
+                  "artifact"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "document.created"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "document": {
+                    "$ref": "common.json#/$defs/document"
+                  }
+                },
+                "required": [
+                  "document"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "document.revised"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "document": {
+                    "$ref": "common.json#/$defs/document"
+                  }
+                },
+                "required": [
+                  "document"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "proposal.created"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "proposal": {
+                    "$ref": "common.json#/$defs/proposal"
+                  }
+                },
+                "required": [
+                  "proposal"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "proposal.resolved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "proposal": {
+                    "$ref": "common.json#/$defs/proposal"
+                  },
+                  "document": {
+                    "oneOf": [
+                      {
+                        "$ref": "common.json#/$defs/document"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "proposal",
+                  "document"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "message.sent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "message": {
+                    "$ref": "common.json#/$defs/message"
+                  }
+                },
+                "required": [
+                  "message"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "proposal.resolved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "proposal": {
+                        "allOf": [
+                          {
+                            "$ref": "common.json#/$defs/proposal"
+                          },
+                          {
+                            "properties": {
+                              "status": {
+                                "const": "accepted"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "document": {
+                        "$ref": "common.json#/$defs/document"
+                      }
+                    },
+                    "required": [
+                      "proposal",
+                      "document"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "proposal": {
+                        "allOf": [
+                          {
+                            "$ref": "common.json#/$defs/proposal"
+                          },
+                          {
+                            "properties": {
+                              "status": {
+                                "const": "rejected"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "document": {
+                        "type": "null"
+                      }
+                    },
+                    "required": [
+                      "proposal",
+                      "document"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^doc_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "proposal_id": {
+      "type": "string",
+      "pattern": "^pro_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "topic_id": {
+      "type": "string",
+      "pattern": "^top_[0-9a-f]{32}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "document_kind": {
+      "type": "string",
+      "enum": [
+        "document",
+        "convention"
+      ]
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "$ref": "common.json#/$defs/positive"
+        },
+        "author_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "body": {
+          "$ref": "common.json#/$defs/description"
+        },
+        "created_at": {
+          "$ref": "common.json#/$defs/time"
+        }
+      },
+      "required": [
+        "version",
+        "author_id",
+        "body",
+        "created_at"
+      ]
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "$ref": "common.json#/$defs/document_id"
+        },
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        },
+        "kind": {
+          "$ref": "common.json#/$defs/document_kind"
+        },
+        "revision": {
+          "$ref": "common.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "document_id",
+        "title",
+        "kind",
+        "revision"
+      ]
+    },
+    "proposal_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+      ]
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "$ref": "common.json#/$defs/proposal_id"
+        },
+        "author_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "document_id": {
+          "$ref": "common.json#/$defs/document_id"
+        },
+        "base_version": {
+          "$ref": "common.json#/$defs/positive"
+        },
+        "proposed_body": {
+          "$ref": "common.json#/$defs/description"
+        },
+        "rationale": {
+          "$ref": "common.json#/$defs/body"
+        },
+        "version": {
+          "$ref": "common.json#/$defs/positive"
+        },
+        "status": {
+          "$ref": "common.json#/$defs/proposal_status"
+        },
+        "resolved_by": {
+          "oneOf": [
+            {
+              "$ref": "common.json#/$defs/principal_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resolution_reason": {
+          "oneOf": [
+            {
+              "$ref": "common.json#/$defs/body"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applied_version": {
+          "oneOf": [
+            {
+              "$ref": "common.json#/$defs/positive"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "proposal_id",
+        "author_id",
+        "document_id",
+        "base_version",
+        "proposed_body",
+        "rationale",
+        "version",
+        "status",
+        "resolved_by",
+        "resolution_reason",
+        "applied_version"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "version": {
+                "const": "1"
+              },
+              "resolved_by": {
+                "type": "null"
+              },
+              "resolution_reason": {
+                "type": "null"
+              },
+              "applied_version": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "version": {
+                "const": "2"
+              },
+              "resolved_by": {
+                "$ref": "common.json#/$defs/principal_id"
+              },
+              "resolution_reason": {
+                "$ref": "common.json#/$defs/body"
+              },
+              "applied_version": {
+                "$ref": "common.json#/$defs/positive"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "version": {
+                "const": "2"
+              },
+              "resolved_by": {
+                "$ref": "common.json#/$defs/principal_id"
+              },
+              "resolution_reason": {
+                "$ref": "common.json#/$defs/body"
+              },
+              "applied_version": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "audience": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "principal_id": {
+              "$ref": "common.json#/$defs/principal_id"
+            }
+          },
+          "required": [
+            "principal_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "topic_id": {
+              "$ref": "common.json#/$defs/topic_id"
+            }
+          },
+          "required": [
+            "topic_id"
+          ]
+        }
+      ]
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "$ref": "common.json#/$defs/message_id"
+        },
+        "author_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "audience": {
+          "$ref": "common.json#/$defs/audience"
+        },
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        },
+        "body": {
+          "$ref": "common.json#/$defs/body"
+        },
+        "created_at": {
+          "$ref": "common.json#/$defs/time"
+        },
+        "conventions": {
+          "$ref": "common.json#/$defs/convention_refs"
+        }
+      },
+      "required": [
+        "message_id",
+        "author_id",
+        "audience",
+        "title",
+        "body",
+        "created_at",
+        "conventions"
+      ]
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "principal_id": {
+          "$ref": "common.json#/$defs/principal_id"
+        },
+        "kind": {
+          "$ref": "common.json#/$defs/actor_kind"
+        }
+      },
+      "required": [
+        "principal_id",
+        "kind"
+      ]
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "topic_id": {
+          "$ref": "common.json#/$defs/topic_id"
+        },
+        "title": {
+          "$ref": "common.json#/$defs/title"
+        }
+      },
+      "required": [
+        "topic_id",
+        "title"
+      ]
+    },
+    "event_kind": {
+      "type": "string",
+      "enum": [
+        "task.created",
+        "task.updated",
+        "lease.acquired",
+        "lease.renewed",
+        "lease.released",
+        "artifact.created",
+        "document.created",
+        "document.revised",
+        "proposal.created",
+        "proposal.resolved",
+        "message.sent"
+      ]
+    },
+    "revision_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "$ref": "common.json#/$defs/document_id"
+        },
+        "version": {
+          "$ref": "common.json#/$defs/positive"
+        }
+      },
+      "required": [
+        "document_id",
+        "version"
+      ]
+    },
+    "convention_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/revision_ref"
+      },
+      "maxItems": 16,
+      "uniqueItems": true
+    }
+  }
+}

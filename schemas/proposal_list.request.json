@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blackboard-lab.invalid/schemas/v1/proposal_list.request.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "$ref": "common.json#/$defs/project_id"
+    },
+    "document_id": {
+      "$ref": "common.json#/$defs/document_id"
+    },
+    "status": {
+      "$ref": "common.json#/$defs/proposal_status"
+    }
+  },
+  "required": [
+    "project_id"
+  ]
+}
